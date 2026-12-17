@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">KLASH AI</string>
+    <string name="accessibility_service_label">KLASH AI Control</string>
+    <string name="accessibility_service_description">Enables KLASH AI to respond to the Volume Up + Down shortcut, take screenshots, and perform hands-free phone actions.</string>
+</resources>
