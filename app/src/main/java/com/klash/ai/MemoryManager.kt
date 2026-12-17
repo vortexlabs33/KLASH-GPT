@@ -18,7 +18,16 @@ class MemoryManager(context: Context) {
     var personalMemoryJson: String
         get() = prefs.getString(
             "personal_memory",
-            """{"name":"Rufai Ikhlas Ajibola","nickname":"KLASH"}"""
+            """{"name":"Rufai Ikhlas Ajibola","brand":"KLASH / KLASH WORLD","location":"Osogbo, Nigeria","style":"Direct, sharp, practical"}"""
         ) ?: "{}"
         set(value) = prefs.edit().putString("personal_memory", value).apply()
+
+    fun resolveEndpointAndModel(): Pair<String, String> {
+        val key = apiKey
+        return if (key.startsWith("sk-or-")) {
+            Pair("https://openrouter.ai/api/v1/chat/completions", "openrouter/free")
+        } else {
+            Pair("https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile")
+        }
+    }
 }
